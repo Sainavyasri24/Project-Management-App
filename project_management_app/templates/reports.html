@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reports</h2>
+
+<div class="report-controls">
+  <a class="btn" href="{{ url_for('report.export_csv') }}">Download CSV</a>
+  <a class="btn" href="{{ url_for('report.export_pdf') }}">Download PDF</a>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Task</th>
+      <th>Status</th>
+      <th>Deadline</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for task in tasks %}
+      <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.deadline.strftime('%Y-%m-%d') if task.deadline else '' }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

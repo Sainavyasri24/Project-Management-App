@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container">
+  {% if form_type == 'login' %}
+    <h2>Login</h2>
+    <form method="POST">
+      <label>Username</label>
+      <input type="text" name="username" required>
+      
+      <label>Password</label>
+      <input type="password" name="password" required>
+      
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Register here</a></p>
+
+  {% elif form_type == 'register' %}
+    <h2>Register</h2>
+    <form method="POST">
+      <label>Username</label>
+      <input type="text" name="username" required>
+      
+      <label>Password</label>
+      <input type="password" name="password" required>
+      
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a></p>
+  {% endif %}
+</div>
+{% endblock %}
